@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1fa5d8">
+<meta name="description" content="魚をよけて、息継ぎして、どこまでも。一人で遊ぶ暇つぶしゲーム「うんち泳ぎ」">
+<title>うんち泳ぎ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💩</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="sea" aria-label="うんち泳ぎのゲーム画面"></canvas>
+  <div id="danger"></div>
+
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <div class="meters"><span id="meters">0</span><small>m</small></div>
+      <div class="sub"><span id="hud-level"></span> <span id="hud-best"></span></div>
+    </div>
+    <div id="breath">
+      <span>息</span>
+      <div class="track"><div id="breath-bar"></div></div>
+      <span id="breath-sec">20</span>
+    </div>
+    <button id="pause-btn" aria-label="一時停止"><i></i><i></i></button>
+  </div>
+  <div id="notice" hidden>トンネルだ！息つぎしよう</div>
+  <div id="count" aria-live="assertive"></div>
+
+  <main id="menu" class="screen">
+    <h1>
+      <img src="assets/logo.svg" alt="@艦長" width="1024" height="1330">
+      <span class="title" aria-label="うんち泳ぎ"><b>う</b><b>ん</b><b>ち</b><b>泳</b><b>ぎ</b></span>
+    </h1>
+    <p class="how">タップで浮く。魚をよけて、20秒以内に息つぎ！</p>
+    <div class="levels">
+      <button data-level="easy"><b>EASY</b><span id="best-easy"></span></button>
+      <button data-level="normal"><b>NORMAL</b><span id="best-normal"></span></button>
+      <button data-level="hard"><b>HARD</b><span id="best-hard"></span></button>
+      <button data-level="super"><b>SUPER</b><span id="best-super"></span></button>
+      <button data-level="hell"><b>HELL</b><span id="best-hell"></span></button>
+    </div>
+    <button id="open-settings" class="plain">設定</button>
+  </main>
+
+  <section id="settings" class="screen" hidden>
+    <div class="panel">
+      <h2>設定</h2>
+      <h3>うんち</h3>
+      <div class="choices">
+        <button data-kind="normal"><canvas></canvas>ふつう</button>
+        <button data-kind="fish"><canvas></canvas>魚</button>
+        <button data-kind="bird"><canvas></canvas>鳥</button>
+        <button data-kind="turtle"><canvas></canvas>海亀</button>
+      </div>
+      <h3>背景</h3>
+      <div class="choices">
+        <button data-theme="morning"><i></i>朝の海中</button>
+        <button data-theme="noon"><i></i>昼の海中</button>
+        <button data-theme="night"><i></i>夜の海中</button>
+        <button data-theme="deep"><i></i>深海</button>
+      </div>
+      <h3>音</h3>
+      <label>BGM <input type="checkbox" id="bgm" role="switch"></label>
+      <label>効果音 <input type="checkbox" id="se" role="switch"></label>
+      <button id="close-settings" class="main">とじる</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen" hidden>
+    <div class="panel">
+      <h2>ひとやすみ</h2>
+      <button id="resume" class="main">つづける</button>
+      <button class="plain to-menu">タイトルへ</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen" hidden>
+    <div class="panel">
+      <p id="cause"></p>
+      <p class="big"><span id="distance">0</span><small>m</small></p>
+      <p id="record"></p>
+      <button id="retry" class="main">もう一度</button>
+      <button class="plain to-menu">タイトルへ</button>
+    </div>
+  </section>
+</div>
+<script src="js/world.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
